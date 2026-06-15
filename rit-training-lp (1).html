@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>非エンジニア向けAIエージェント研修｜個人活用を、組織の力に（RIT）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16181D; --ink-soft:#3C4049; --paper:#FBF9F5; --card:#FFFFFF;
+    --line:#E7E2D7; --muted:#6E6E68; --accent:#D9431B; --accent-bright:#E5481F; --accent-tint:#FBEAE4;
+    --font-jp:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Meiryo",sans-serif;
+    --font-en:"Space Grotesk","Zen Kaku Gothic New",system-ui,sans-serif;
+    --maxw:1120px; --pad-section:clamp(4.5rem,9vw,7rem);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font-jp);background:var(--paper);color:var(--ink);line-height:1.9;
+    -webkit-font-smoothing:antialiased;font-feature-settings:"palt" 1;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(1.25rem,5vw,2.5rem)}
+
+  .eyebrow{font-family:var(--font-en);font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;
+    font-weight:500;color:var(--accent);display:inline-flex;align-items:center;gap:.6rem}
+  .eyebrow::before{content:"";width:1.6rem;height:1px;background:var(--accent);display:inline-block}
+  .h2{font-size:clamp(1.55rem,3.4vw,2.3rem);font-weight:700;line-height:1.45;margin-top:1.1rem}
+  .lede{color:var(--ink-soft);margin-top:1.2rem;font-size:clamp(1rem,1.4vw,1.07rem);max-width:44rem}
+
+  /* dark section helper */
+  .dark{background:var(--ink);color:var(--paper)}
+  .dark .eyebrow{color:#ff8a66}.dark .eyebrow::before{background:#ff8a66}
+  .dark .h2{color:#fff}.dark .lede{color:#c7c6c1}
+
+  /* header */
+  header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(251,249,245,.74);
+    backdrop-filter:saturate(160%) blur(12px);-webkit-backdrop-filter:saturate(160%) blur(12px);
+    border-bottom:1px solid transparent;transition:border-color .3s ease}
+  header.scrolled{border-bottom-color:var(--line)}
+  .nav{max-width:var(--maxw);margin:0 auto;padding:.8rem clamp(1.25rem,5vw,2.5rem);
+    display:flex;align-items:center;justify-content:space-between;gap:1rem}
+  .brand{display:flex;align-items:baseline;gap:.55rem;line-height:1}
+  .brand .logo{font-family:var(--font-en);font-weight:700;font-size:1.15rem;letter-spacing:.06em}
+  .brand .sub{font-size:.68rem;color:var(--muted);letter-spacing:.16em;font-family:var(--font-en)}
+  .nav .btn-sm{font-size:.82rem;padding:.55rem 1.1rem;border-radius:999px;background:var(--ink);
+    color:var(--paper);font-weight:600;transition:transform .2s ease,background .2s ease;white-space:nowrap}
+  .nav .btn-sm:hover{background:var(--accent);transform:translateY(-1px)}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;font-family:var(--font-jp);
+    font-weight:700;font-size:1.02rem;padding:1rem 1.7rem;border-radius:10px;border:none;cursor:pointer;
+    background:var(--accent);color:#fff;letter-spacing:.02em;
+    transition:transform .18s ease,box-shadow .25s ease,background .2s ease}
+  .btn:hover{background:#c23a14;transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(217,67,27,.6)}
+  .btn:active{transform:translateY(0)}
+  .btn-full{width:100%}
+  .btn-arrow::after{content:"→"}
+  .btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-family:var(--font-jp);
+    font-weight:600;font-size:.96rem;padding:.95rem 1.5rem;border-radius:10px;cursor:pointer;
+    background:transparent;color:var(--ink);border:1.5px solid #cfc9bd;transition:border-color .2s ease,background .2s ease,color .2s ease}
+  .btn-ghost:hover{border-color:var(--ink);background:var(--ink);color:#fff}
+  .btn-ghost svg{flex:none}
+  .dark .btn-ghost{color:#fff;border-color:rgba(255,255,255,.35)}
+  .dark .btn-ghost:hover{background:#fff;color:var(--ink);border-color:#fff}
+
+  /* sections */
+  section{padding:var(--pad-section) 0}
+  .section-head{max-width:46rem}
+
+  /* hero */
+  .hero{padding:clamp(6.5rem,13vw,8.5rem) 0 clamp(3rem,6vw,4.5rem)}
+  .hero-inner{max-width:50rem}
+  .badge{display:inline-flex;align-items:center;gap:.5rem;background:var(--accent-tint);color:var(--accent);
+    font-weight:700;font-size:.8rem;padding:.45rem .9rem;border-radius:999px;margin-bottom:1.3rem}
+  .badge svg{flex:none}
+  .hero h1{font-size:clamp(2.1rem,5vw,3.4rem);font-weight:900;line-height:1.28;letter-spacing:-.01em}
+  .hero h1 .mark{position:relative;white-space:nowrap}
+  .hero h1 .mark::after{content:"";position:absolute;left:-2px;right:-2px;bottom:.08em;height:.34em;
+    background:var(--accent-tint);z-index:-1;border-radius:2px}
+  .hero p.sub{margin-top:1.5rem;color:var(--ink-soft);font-size:clamp(1.02rem,1.5vw,1.13rem);max-width:40rem}
+  .hero-facts{display:flex;flex-wrap:wrap;gap:1.2rem 2.2rem;margin-top:1.9rem;padding-top:1.6rem;border-top:1px solid var(--line)}
+  .hf .k{font-family:var(--font-en);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .hf .v{font-weight:700;font-size:.98rem;margin-top:.22rem}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2.1rem;align-items:center}
+
+  /* stat callouts */
+  .stats{margin-top:3rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.12);border-radius:16px;overflow:hidden}
+  .stat{background:var(--ink);padding:1.8rem 1.3rem}
+  .stat .k{font-family:var(--font-en);font-size:clamp(1.6rem,3vw,2.1rem);font-weight:700;color:#fff;line-height:1.1}
+  .stat .k .u{font-size:.85rem;color:#ff8a66;margin-left:.2rem}
+  .stat .v{font-size:.86rem;color:#dcdbd6;margin-top:.6rem;line-height:1.6}
+  .stat .src{font-size:.7rem;color:#8d8d88;margin-top:.5rem}
+  .stats-note{margin-top:2rem;color:#c7c6c1;font-size:.95rem;max-width:44rem;line-height:1.9}
+  .stats-note b{color:#fff}
+
+  /* problem / risks */
+  .risks{margin-top:2.8rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+  .risk{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.6rem}
+  .risk .rh{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.05rem}
+  .risk .rh .ic{width:30px;height:30px;border-radius:8px;background:var(--accent-tint);color:var(--accent);
+    display:flex;align-items:center;justify-content:center;flex:none}
+  .risk p{color:var(--ink-soft);font-size:.93rem;margin-top:.8rem;line-height:1.8}
+  .problem-kicker{margin-top:2.6rem;font-size:clamp(1.15rem,2.3vw,1.45rem);font-weight:700;line-height:1.6}
+  .problem-kicker .u{color:var(--accent)}
+
+  /* phases (signature) */
+  .phase-row{margin-top:3rem;display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;position:relative}
+  .phase{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.4rem 1.3rem;position:relative}
+  .phase .pn{font-family:var(--font-en);font-weight:700;font-size:1.5rem;color:#cfc9bd;line-height:1}
+  .phase h3{font-size:1.05rem;font-weight:700;margin:.5rem 0 .5rem}
+  .phase p{font-size:.85rem;color:var(--ink-soft);line-height:1.7}
+  .phase.current{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-tint)}
+  .phase.current .pn{color:var(--accent)}
+  .phase .here{position:absolute;top:-.85rem;left:1.3rem;background:var(--accent);color:#fff;font-size:.68rem;
+    font-weight:700;padding:.2rem .6rem;border-radius:999px;letter-spacing:.02em}
+  .phase-map{margin-top:1.6rem;display:flex;flex-wrap:wrap;gap:.7rem}
+  .pmap{display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--line);background:#fff;border-radius:999px;
+    padding:.5rem 1rem;font-size:.86rem;font-weight:600}
+  .pmap .dot{width:9px;height:9px;border-radius:50%;background:var(--accent)}
+  .pmap b{color:var(--accent)}
+
+  /* plans */
+  .plan-grid{margin-top:3rem;display:grid;grid-template-columns:1fr 1fr;gap:1.3rem}
+  .plan{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(1.6rem,3vw,2.1rem);display:flex;flex-direction:column}
+  .plan.b{border-color:var(--accent);box-shadow:0 24px 50px -38px rgba(217,67,27,.5)}
+  .plan .ptag{font-family:var(--font-en);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  .plan .ptitle{font-size:1.35rem;font-weight:900;margin:.5rem 0 .2rem}
+  .plan .pflow{font-size:.88rem;color:var(--muted);font-weight:600}
+  .plan .ptarget{margin-top:1.1rem;font-size:.9rem;color:var(--ink-soft);background:var(--paper);border:1px solid var(--line);
+    border-radius:10px;padding:.8rem 1rem;line-height:1.7}
+  .plan .pblock{margin-top:1.2rem}
+  .plan .pblock .lbl{font-size:.72rem;font-weight:700;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;font-family:var(--font-en)}
+  .plan ul{list-style:none;margin-top:.6rem;display:grid;gap:.45rem}
+  .plan ul li{font-size:.92rem;color:var(--ink);padding-left:1.3rem;position:relative;line-height:1.6}
+  .plan ul li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  .plan .pmeta{margin-top:1.2rem;padding-top:1.1rem;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;font-size:.85rem;color:var(--ink-soft)}
+  .plan .pmeta span b{color:var(--ink)}
+  .plan .pprice{margin-top:1rem;font-size:.92rem}
+  .plan .pprice .reg{color:var(--muted);text-decoration:line-through;margin-right:.5rem}
+  .plan .pprice .net{font-weight:700;color:var(--accent);font-size:1.05rem}
+  .plan .pprice .small{display:block;color:var(--muted);font-size:.78rem;margin-top:.2rem}
+  .subsidy{margin-top:2rem;background:var(--accent-tint);border:1px solid #f3cfc2;border-radius:14px;
+    padding:1.3rem 1.5rem;display:flex;gap:1rem;align-items:flex-start}
+  .subsidy .ic{flex:none;width:34px;height:34px;border-radius:9px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center}
+  .subsidy p{font-size:.95rem;line-height:1.8}.subsidy b{color:var(--accent)}
+
+  /* tabs / curriculum */
+  .tabs{margin-top:2.6rem}
+  .tab-btns{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.3rem;gap:.3rem}
+  .tab-btn{font-family:var(--font-jp);font-weight:700;font-size:.92rem;padding:.6rem 1.4rem;border-radius:999px;border:none;
+    background:transparent;color:var(--ink-soft);cursor:pointer;transition:background .2s ease,color .2s ease}
+  .tab-btn.active{background:var(--ink);color:#fff}
+  .tab-panel{margin-top:1.8rem;display:none}
+  .tab-panel.active{display:block;animation:fadeUp .4s ease both}
+  .days{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+  .day{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.7rem}
+  .day .dh{font-family:var(--font-en);font-size:.75rem;letter-spacing:.14em;color:var(--accent);font-weight:600}
+  .day .dt{font-size:1.15rem;font-weight:700;margin:.3rem 0 1rem}
+  .mod{padding:.8rem 0;border-top:1px solid var(--line)}
+  .mod:first-of-type{border-top:none;padding-top:0}
+  .mod h4{font-size:.98rem;font-weight:700;display:flex;gap:.55rem}
+  .mod h4 .mn{color:var(--accent);font-family:var(--font-en)}
+  .mod p{font-size:.86rem;color:var(--ink-soft);margin-top:.25rem;line-height:1.7;padding-left:1.1rem}
+  .deliv{margin-top:1.2rem;background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:.85rem 1rem;font-size:.82rem;color:var(--ink-soft);line-height:1.7}
+  .deliv b{color:var(--ink)}
+
+  /* before/after */
+  .ba-grid{margin-top:2.8rem;display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+  .bacard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.6rem}
+  .bacard .role{font-weight:700;font-size:1.05rem;margin-bottom:1rem}
+  .ba-line{display:flex;gap:.6rem;align-items:flex-start;font-size:.9rem;padding:.35rem 0;line-height:1.6}
+  .ba-line .x{color:#b9534a;flex:none;font-weight:700}
+  .ba-line.aft{color:var(--ink)}
+  .ba-line.aft .c{color:var(--accent);flex:none;font-weight:700}
+  .ba-line.bef{color:var(--muted)}
+  .ba-div{border-top:1px solid var(--line);margin:.7rem 0}
+
+  /* n8n flow (dark) */
+  .n8n-head{display:flex;flex-wrap:wrap;gap:1.5rem;align-items:flex-end;justify-content:space-between}
+  .n8n-metric{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:1.2rem 1.5rem;min-width:200px}
+  .n8n-metric .big{font-family:var(--font-en);font-weight:700;font-size:1.5rem;color:#fff}
+  .n8n-metric .big .arrow{color:#ff8a66;margin:0 .4rem}
+  .n8n-metric .lbl{font-size:.82rem;color:#c7c6c1;margin-top:.4rem}
+  .nsteps{margin-top:2.6rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;position:relative}
+  .nstep{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:1.4rem 1.2rem}
+  .nstep .nn{width:30px;height:30px;border-radius:50%;border:2px solid #ff8a66;color:#ff8a66;font-family:var(--font-en);
+    font-weight:600;display:flex;align-items:center;justify-content:center;font-size:.82rem}
+  .nstep h4{font-size:.95rem;font-weight:700;color:#fff;margin:.7rem 0 .4rem;line-height:1.4}
+  .nstep p{font-size:.82rem;color:#c7c6c1;line-height:1.7}
+  .n8n-foot{margin-top:2rem;font-size:.86rem;color:#9b9b95}
+
+  /* roi */
+  .roi-grid{margin-top:2.8rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .roi{background:#fff;padding:1.6rem 1.2rem;text-align:left}
+  .roi .rl{font-size:.78rem;color:var(--muted);line-height:1.5}
+  .roi .rv{font-family:var(--font-en);font-weight:700;font-size:1.4rem;margin-top:.5rem;color:var(--ink)}
+  .roi .rv.accent{color:var(--accent)}
+  .roi-note{margin-top:1.6rem;font-size:.82rem;color:var(--muted);line-height:1.8}
+  .subsidy-detail{margin-top:2rem;background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.5rem 1.7rem}
+  .subsidy-detail h3{font-size:1.05rem;font-weight:700;margin-bottom:.8rem}
+  .subsidy-detail .rows{display:grid;grid-template-columns:1fr 1fr;gap:.7rem 2rem}
+  .subsidy-detail .r{font-size:.9rem;color:var(--ink-soft)}
+  .subsidy-detail .r b{color:var(--ink)}
+
+  /* credibility */
+  .cred-lead{margin-top:2.6rem;font-size:1.05rem;font-weight:700;line-height:1.6}
+  .members{margin-top:1.8rem;display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+  .member{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1.3rem 1.5rem}
+  .member h4{font-size:.98rem;font-weight:700}
+  .member p{font-size:.87rem;color:var(--ink-soft);margin-top:.4rem;line-height:1.7}
+  .achv{margin-top:2.4rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+  .ac{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:1.5rem}
+  .ac .acn{font-family:var(--font-en);font-weight:700;color:var(--accent);font-size:.9rem}
+  .ac h4{font-size:1rem;font-weight:700;margin:.5rem 0 .5rem;line-height:1.5}
+  .ac p{font-size:.86rem;color:var(--ink-soft);line-height:1.7}
+  .ceo{margin-top:2.4rem;background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(1.6rem,3vw,2.1rem);
+    display:grid;grid-template-columns:auto 1fr;gap:1.6rem;align-items:start}
+  .ceo .avatar{width:74px;height:74px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;
+    justify-content:center;font-family:var(--font-en);font-weight:700;font-size:1.4rem;flex:none}
+  .ceo .role{font-size:.78rem;color:var(--accent);font-weight:700;letter-spacing:.04em}
+  .ceo h3{font-size:1.25rem;font-weight:900;margin:.25rem 0 .2rem}
+  .ceo .en{font-family:var(--font-en);font-size:.82rem;color:var(--muted)}
+  .ceo p{font-size:.9rem;color:var(--ink-soft);margin-top:.8rem;line-height:1.8}
+
+  /* steps + final */
+  .steps{margin-top:2.6rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+  .step{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:1.5rem 1.4rem}
+  .step .sn{font-family:var(--font-en);font-weight:700;color:#ff8a66;font-size:.9rem}
+  .step h4{font-size:1.02rem;font-weight:700;color:#fff;margin:.5rem 0 .4rem}
+  .step p{font-size:.85rem;color:#c7c6c1;line-height:1.7}
+
+  /* form */
+  .form-card{max-width:620px;margin:2.8rem auto 0;background:#fff;border:1px solid var(--line);border-top:3px solid var(--accent);
+    border-radius:16px;padding:clamp(1.6rem,4vw,2.4rem);box-shadow:0 30px 60px -42px rgba(0,0,0,.5)}
+  .form-card .lead{font-size:.88rem;color:var(--muted);margin-bottom:1.4rem}
+  .field{margin-bottom:1rem}
+  .field label{display:block;font-size:.82rem;font-weight:600;color:var(--ink-soft);margin-bottom:.4rem}
+  .field label .req{display:inline-block;font-size:.6rem;font-weight:700;color:#fff;background:var(--accent);border-radius:4px;
+    padding:.12rem .42rem;margin-left:.45rem;letter-spacing:.06em;line-height:1.3}
+  .field label .opt{color:var(--muted);font-weight:400;font-size:.74rem;margin-left:.4rem}
+  .field input,.field textarea{width:100%;font-family:var(--font-jp);font-size:1rem;padding:.8rem .9rem;border:1px solid var(--line);
+    border-radius:10px;background:#fff;color:var(--ink);transition:border-color .2s ease,box-shadow .2s ease}
+  .field textarea{min-height:90px;resize:vertical;line-height:1.7}
+  .field input::placeholder,.field textarea::placeholder{color:#b4b2aa}
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(217,67,27,.12)}
+  .field input.err,.field textarea.err{border-color:#d23b1e;box-shadow:0 0 0 3px rgba(210,59,30,.12)}
+  .err-msg{color:#c23a14;font-size:.78rem;margin-top:.3rem;display:none}.err-msg.show{display:block}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 .85rem}
+  .checkbox-field{display:flex;gap:.65rem;align-items:flex-start;margin:.5rem 0 1.3rem}
+  .checkbox-field input{width:18px;height:18px;margin-top:.22rem;accent-color:var(--accent);flex:none;cursor:pointer}
+  .checkbox-field label{font-size:.85rem;color:var(--ink-soft);line-height:1.7;font-weight:400}
+  .checkbox-field a{text-decoration:underline;text-underline-offset:2px;color:var(--accent)}
+  .checkbox-field.err label{color:#c23a14}
+  .form-foot-note{text-align:center;font-size:.78rem;color:var(--muted);margin-top:1rem;line-height:1.7}
+  .success{display:none;text-align:center;padding:1.5rem .5rem}
+  .success.show{display:block;animation:fadeUp .5s ease both}
+  .success .check{width:60px;height:60px;border-radius:50%;background:var(--accent-tint);color:var(--accent);
+    display:flex;align-items:center;justify-content:center;margin:0 auto 1.2rem}
+  .success h3{font-size:1.25rem;margin-bottom:.6rem}
+  .success p{color:var(--ink-soft);font-size:.95rem;max-width:30rem;margin:0 auto}
+  .final-share{text-align:center;margin-top:1.8rem}
+
+  /* footer */
+  footer{background:var(--paper);padding:3.5rem 0 2.5rem;border-top:1px solid var(--line)}
+  .foot-top{display:flex;justify-content:space-between;align-items:flex-start;gap:2rem;flex-wrap:wrap}
+  .foot-brand .logo{font-family:var(--font-en);font-weight:700;font-size:1.2rem;letter-spacing:.06em}
+  .foot-brand p{color:var(--muted);font-size:.84rem;margin-top:.6rem;line-height:1.7;max-width:26rem}
+  .foot-links{display:flex;gap:1.6rem;flex-wrap:wrap;font-size:.85rem}
+  .foot-links a{color:var(--ink-soft)}.foot-links a:hover{color:var(--accent)}
+  .foot-bottom{margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;
+    gap:1rem;flex-wrap:wrap;font-family:var(--font-en);font-size:.74rem;color:var(--muted);letter-spacing:.04em}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+  /* responsive */
+  @media (max-width:920px){
+    .stats,.roi-grid{grid-template-columns:repeat(2,1fr)}
+    .phase-row,.nsteps{grid-template-columns:repeat(2,1fr)}
+    .risks,.achv,.steps{grid-template-columns:1fr}
+    .plan-grid,.days,.ba-grid,.members{grid-template-columns:1fr}
+    .subsidy-detail .rows{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    .form-grid{grid-template-columns:1fr}
+    .ceo{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header id="header">
+  <div class="nav">
+    <a class="brand" href="#top"><span class="logo">RIT</span><span class="sub">AI TRAINING</span></a>
+    <a class="btn-sm" href="#contact">無料ヒアリングを申し込む</a>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<a id="top"></a>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-inner">
+      <span class="badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2l2.4 7.4H22l-6 4.4 2.3 7.2-6.3-4.6L5.7 21l2.3-7.2-6-4.4h7.6z"/></svg>人材開発支援助成金で実質負担 最大60%減</span>
+      <h1>AIを「個人の活用」で<br>止めない。<span class="mark">組織の力</span>に。</h1>
+      <p class="sub">
+        非エンジニアでも、2日間で。ツールの使い方ではなく、<b>自社の業務に落とし込み、社内へ広げる</b>ための「判断軸」と「共通言語」を持ち帰る、AIエージェント研修です。
+      </p>
+      <div class="hero-facts">
+        <div class="hf"><div class="k">For</div><div class="v">非エンジニア／全部門</div></div>
+        <div class="hf"><div class="k">Duration</div><div class="v">2日間</div></div>
+        <div class="hf"><div class="k">Plans</div><div class="v">2プラン（A／B）</div></div>
+        <div class="hf"><div class="k">Subsidy</div><div class="v">助成金対応</div></div>
+      </div>
+      <div class="hero-ctas">
+        <a class="btn btn-arrow" href="#contact">無料ヒアリングを申し込む（30分）</a>
+        <!-- TODO: 社内共有用資料（提案資料PDF）のURLに差し替えてください -->
+        <a class="btn-ghost" href="https://example.com/rit-ai-training-deck.pdf" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          社内共有用資料をダウンロード
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY NOW (dark) ============ -->
+<section class="dark">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Why now</span>
+      <h2 class="h2">生成AIは「流行」ではない。</h2>
+      <p class="lede">規模・速度・経済影響——。あらゆる業種で成果が検証され、活用企業との差は加速度的に広がっています。</p>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><div class="k">4.4<span class="u">兆ドル</span></div><div class="v">生成AIが生む年間経済価値の最大値</div><div class="src">McKinsey 2023</div></div>
+      <div class="stat"><div class="k">2<span class="u">か月</span></div><div class="v">ChatGPTが1億ユーザー到達（TV=13年）</div><div class="src">普及速度の比較</div></div>
+      <div class="stat"><div class="k">9.1<span class="u">%</span></div><div class="v">日本の個人AI利用率（中国56%・米国46%）</div><div class="src">総務省 2024</div></div>
+      <div class="stat"><div class="k">70.3<span class="u">%</span></div><div class="v">AI活用の最大課題は「リテラシー・スキル不足」</div><div class="src">NRI 2025</div></div>
+    </div>
+    <p class="stats-note reveal">日本はAI利用率・DX成果ともに主要国で最低水準。<b>「様子見」のコストは、競合との差として静かに積み上がっています。</b>学ぶための窓が、いちばん大きいのは今です。</p>
+  </div>
+</section>
+
+<!-- ============ PROBLEM ============ -->
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">The real problem</span>
+      <h2 class="h2">ツールを導入しても、変わらない。</h2>
+      <p class="lede">効果を出している企業の共通点は、ツールではなく「人・組織の変革」。研修なき導入には、3つのリスクが残ります。</p>
+    </div>
+    <div class="risks reveal">
+      <div class="risk">
+        <div class="rh"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span>品質ばらつき</div>
+        <p>人によって出力品質が異なり、成果物の信頼性が下がる。</p>
+      </div>
+      <div class="risk">
+        <div class="rh"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>情報漏洩</div>
+        <p>入力してよい情報の判断基準がなく、統制できない。</p>
+      </div>
+      <div class="risk">
+        <div class="rh"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87"/></svg></span>属人化</div>
+        <p>担当者が抜けると、積み上げたノウハウがゼロに戻る。</p>
+      </div>
+    </div>
+    <p class="problem-kicker reveal">差を生むのは、ツールではない。<br><span class="u">人と組織の変革</span>です。</p>
+  </div>
+</section>
+
+<!-- ============ PHASES ============ -->
+<section style="background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">The 4 phases</span>
+      <h2 class="h2">AI活用には、越えるべき「壁」がある</h2>
+      <p class="lede">RITはAI活用を4つのフェーズで捉えます。多くの日本企業は、②個人活用で止まったまま。フェーズに合わない一律研修では、壁は越えられません。</p>
+    </div>
+    <div class="phase-row reveal">
+      <div class="phase"><div class="pn">①</div><h3>未活用</h3><p>心理的ハードル・セキュリティ不安が存在する段階。</p></div>
+      <div class="phase current"><span class="here">多くの企業がここで停滞</span><div class="pn">②</div><h3>個人活用</h3><p>各自が試行。品質ばらつきと属人化が課題に。</p></div>
+      <div class="phase"><div class="pn">③</div><h3>組織活用</h3><p>ノウハウを共有・仕組み化し、再現性ある活用へ。</p></div>
+      <div class="phase"><div class="pn">④</div><h3>活用拡大</h3><p>業務への本格組み込みと自動化。継続改善体制の確立。</p></div>
+    </div>
+    <div class="phase-map reveal">
+      <span class="pmap"><span class="dot"></span><b>Aプラン</b>：① 未活用 → ② 個人活用</span>
+      <span class="pmap"><span class="dot"></span><b>Bプラン</b>：② 個人活用 → ③ 組織活用</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLANS ============ -->
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Two plans</span>
+      <h2 class="h2">フェーズに合わせて選べる、2つのプラン</h2>
+      <p class="lede">貴社のフェーズを診断し、最適なプランをご提案します。実施範囲・体制はご希望に応じて柔軟に調整可能です。</p>
+    </div>
+    <div class="plan-grid reveal">
+      <div class="plan a">
+        <span class="ptag">Plan A</span>
+        <div class="ptitle">未活用 → 個人活用</div>
+        <div class="pflow">まずは全社のリテラシーを底上げ</div>
+        <div class="ptarget">対象：AIに漠然とした不安がある方／組織全体のAIリテラシーを底上げしたい企業</div>
+        <div class="pblock">
+          <div class="lbl">実施内容</div>
+          <ul>
+            <li>AIリテラシー基礎・AIリスク研修</li>
+            <li>最新AIツールの全体像と使い分け</li>
+            <li>文書・資料作成／リサーチ業務</li>
+            <li>企画・アイデア出し（自業務テーマで実践）</li>
+          </ul>
+        </div>
+        <div class="pmeta">
+          <span><b>2日間</b></span><span>講師1名＋アシスタント1名</span><span><b>5名以上</b></span>
+        </div>
+        <div class="pprice"><span class="net">助成金活用で実質負担を軽減</span><span class="small">具体的な見積はヒアリングにてご提示します</span></div>
+      </div>
+
+      <div class="plan b">
+        <span class="ptag">Plan B</span>
+        <div class="ptitle">個人活用 → 組織活用</div>
+        <div class="pflow">個人の活用を、組織の仕組みへ</div>
+        <div class="ptarget">対象：AIを個人で使い始めているが、組織に広げたい管理職・BizOps・企画部門</div>
+        <div class="pblock">
+          <div class="lbl">実施内容</div>
+          <ul>
+            <li>AI基礎理解・業務分解ワーク</li>
+            <li>n8nワークフロー設計（ノーコード自動化）</li>
+            <li>セキュリティ・ガバナンス整備</li>
+            <li>自動化実装・横展開設計</li>
+          </ul>
+        </div>
+        <div class="pmeta">
+          <span><b>2日間</b></span><span>講師1名＋アシスタント1名</span><span><b>10名以上</b></span>
+        </div>
+        <div class="pprice"><span class="reg">通常 250万円</span><span class="net">助成金後 実質 62.5万円〜</span><span class="small">参加者10名の例（25万円/人 → 助成金適用）／会社規模により変動</span></div>
+      </div>
+    </div>
+
+    <div class="subsidy reveal">
+      <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+      <p><b>人材開発支援助成金（リスキリング支援コース）</b>の適用により、1人あたり最大60%を助成。DX・デジタル化対応の訓練として対象に該当し、<b>RITが申請サポートにも対応可能</b>です。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CURRICULUM ============ -->
+<section style="background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Curriculum</span>
+      <h2 class="h2">2日間のカリキュラム</h2>
+      <p class="lede">理解から、自社への当てはめ、実装・横展開まで。各日に「持ち帰れる成果物」を設定しています。</p>
+    </div>
+
+    <div class="tabs reveal">
+      <div class="tab-btns" role="tablist">
+        <button class="tab-btn active" data-tab="a" role="tab" aria-selected="true">Aプラン</button>
+        <button class="tab-btn" data-tab="b" role="tab" aria-selected="false">Bプラン</button>
+      </div>
+
+      <div class="tab-panel active" data-panel="a">
+        <div class="days">
+          <div class="day">
+            <div class="dh">Day 1</div><div class="dt">基礎理解</div>
+            <div class="mod"><h4><span class="mn">1</span>AIリテラシー基礎</h4><p>生成AIの仕組みと役割、正しい使い方と誤解の払拭。</p></div>
+            <div class="mod"><h4><span class="mn">2</span>AIリスク研修</h4><p>情報漏洩の仕組みと注意点、ガバナンス・社内ルール設計。</p></div>
+            <div class="mod"><h4><span class="mn">3</span>最新AIツール全体像</h4><p>業務特化型AIの紹介、AIブラウザ・AIエージェント、使い分けマップ。</p></div>
+            <div class="deliv"><b>成果物：</b>社内ルール草案／自分専用AIツール選定マップ</div>
+          </div>
+          <div class="day">
+            <div class="dh">Day 2</div><div class="dt">体験・実践</div>
+            <div class="mod"><h4><span class="mn">4</span>文書・資料作成</h4><p>基本構造の理解と自社業務への落とし込み。手を動かして作成。</p></div>
+            <div class="mod"><h4><span class="mn">5</span>リサーチ業務</h4><p>情報の扱い方とAIブラウザのレクチャー、リサーチ実践ワーク。</p></div>
+            <div class="mod"><h4><span class="mn">6</span>企画・アイデア出し</h4><p>AI思考の構造化と、自業務テーマでの実践ワーク。</p></div>
+            <div class="deliv"><b>成果物：</b>標準化された文書・資料／リサーチ結果／企画構成案</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="b">
+        <div class="days">
+          <div class="day">
+            <div class="dh">Day 1</div><div class="dt">理解と設計</div>
+            <div class="mod"><h4><span class="mn">1</span>AIの基礎理解</h4><p>AIの得意／不得意の整理と、企業内での位置づけ。</p></div>
+            <div class="mod"><h4><span class="mn">2</span>業務分解ワーク</h4><p>日常業務の棚卸しと、AIに任せられる作業の抽出。改善テーマの設定。</p></div>
+            <div class="mod"><h4><span class="mn">3</span>ワークフロー設計基礎（n8n）</h4><p>ノーコード操作の基本と自動化の設計思考、簡易フロー構築体験。</p></div>
+            <div class="deliv"><b>成果物：</b>業務×AI活用整理シート／簡易自動化フロー設計案</div>
+          </div>
+          <div class="day">
+            <div class="dh">Day 2</div><div class="dt">統制と実装</div>
+            <div class="mod"><h4><span class="mn">4</span>セキュリティ・ガバナンス</h4><p>入力情報の判断基準と出力確認の責任範囲、ルール設計思考。</p></div>
+            <div class="mod"><h4><span class="mn">5</span>自部門業務の自動化実装</h4><p>Slack/Teams/Excel等との接続、定型作業のワークフロー化（1本以上）。</p></div>
+            <div class="mod"><h4><span class="mn">6</span>発表・横展開設計</h4><p>成果共有プレゼンと、再利用テンプレート整理・組織展開の設計。</p></div>
+            <div class="deliv"><b>成果物：</b>自部門の簡易自動化フロー（1本以上）／テンプレート一式／横展開設計資料</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BEFORE / AFTER ============ -->
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Before / After</span>
+      <h2 class="h2">受講後、業務はこう変わる</h2>
+      <p class="lede">職種ごとに、具体的にどう変わるのか。「自分ごと」として実感できる変化を提示します。</p>
+    </div>
+    <div class="ba-grid reveal">
+      <div class="bacard">
+        <div class="role">営業担当</div>
+        <div class="ba-line bef"><span class="x">✕</span>提案書作成に3時間／会議後の議事録に毎回30分／競合調査に半日</div>
+        <div class="ba-div"></div>
+        <div class="ba-line aft"><span class="c">✓</span>提案書の初稿をAIが15分で生成</div>
+        <div class="ba-line aft"><span class="c">✓</span>n8nで会議音声→議事録を自動化</div>
+        <div class="ba-line aft"><span class="c">✓</span>AIブラウザで競合調査を30分に短縮</div>
+      </div>
+      <div class="bacard">
+        <div class="role">人事・総務</div>
+        <div class="ba-line bef"><span class="x">✕</span>求人票・社内文書の作成に1日／問い合わせ対応を毎回ゼロから</div>
+        <div class="ba-div"></div>
+        <div class="ba-line aft"><span class="c">✓</span>求人票の初稿をプロンプトで15分生成</div>
+        <div class="ba-line aft"><span class="c">✓</span>定型メールのテンプレ化で返信時間80%削減</div>
+      </div>
+      <div class="bacard">
+        <div class="role">管理職・マネージャー</div>
+        <div class="ba-line bef"><span class="x">✕</span>週次レポートの集計に2時間／部下のAI活用がバラバラで把握できない</div>
+        <div class="ba-div"></div>
+        <div class="ba-line aft"><span class="c">✓</span>データ→レポート自動生成フローを構築</div>
+        <div class="ba-line aft"><span class="c">✓</span>共通テンプレートで組織全体の品質を標準化</div>
+      </div>
+      <div class="bacard">
+        <div class="role">企画・マーケ</div>
+        <div class="ba-line bef"><span class="x">✕</span>ブレストに時間がかかる／市場調査レポートが属人的</div>
+        <div class="ba-div"></div>
+        <div class="ba-line aft"><span class="c">✓</span>AIとのブレストで企画案を10倍速で生成</div>
+        <div class="ba-line aft"><span class="c">✓</span>リサーチ→要約→スライド化を半自動化</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ N8N (dark) ============ -->
+<section class="dark">
+  <div class="wrap">
+    <div class="n8n-head">
+      <div class="section-head reveal">
+        <span class="eyebrow">Automation example — n8n</span>
+        <h2 class="h2">名刺登録から顧客管理まで、自動化する</h2>
+        <p class="lede">n8nは、プログラミング不要でAIと業務ツールを接続できるワークフロービルダー。研修後は自社で運用・拡張できます。</p>
+      </div>
+      <div class="n8n-metric reveal">
+        <div class="big">週5時間<span class="arrow">→</span>週10秒</div>
+        <div class="lbl">名刺管理・CRM登録にかかる時間</div>
+      </div>
+    </div>
+    <div class="nsteps reveal">
+      <div class="nstep"><div class="nn">1</div><h4>名刺写真をSlackに送信</h4><p>スマホで名刺を撮影し、専用チャンネルに投稿するだけ。</p></div>
+      <div class="nstep"><div class="nn">2</div><h4>AIが情報を自動抽出</h4><p>AIノードが画像を解析し、氏名・会社・役職・連絡先を抽出。</p></div>
+      <div class="nstep"><div class="nn">3</div><h4>Excel／CRMに自動登録</h4><p>抽出データを整形し、任意のツールへ自動で書き込み。</p></div>
+      <div class="nstep"><div class="nn">4</div><h4>Slackに完了通知</h4><p>「登録完了」を自動通知。担当者不在でも24時間処理。</p></div>
+    </div>
+    <p class="n8n-foot reveal">Slack／Teams／Excel／Outlook など 400+ ツールと連携可能。AIエージェントが計画を立てて実行し、迷えば人に確認するフォールバックも備えます。</p>
+  </div>
+</section>
+
+<!-- ============ ROI ============ -->
+<section style="background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">ROI</span>
+      <h2 class="h2">研修は「費用」ではなく「投資」</h2>
+      <p class="lede">助成金活用後の実質負担と、業務効率化による回収を試算します（Bプラン・参加者10名の例）。</p>
+    </div>
+    <div class="roi-grid reveal">
+      <div class="roi"><div class="rl">実質負担（助成金後）</div><div class="rv accent">100万円〜</div></div>
+      <div class="roi"><div class="rl">1人あたり実質負担</div><div class="rv">10万円〜</div></div>
+      <div class="roi"><div class="rl">効率化価値（10名×12か月）</div><div class="rv">720〜1,440万円/年</div></div>
+      <div class="roi"><div class="rl">投資回収期間</div><div class="rv accent">1〜2か月</div></div>
+    </div>
+    <p class="roi-note reveal">想定削減時間：1人あたり月20〜40時間（資料作成・情報整理・転記など）。時給3,000円換算で月6〜12万円/人の効率化価値。</p>
+
+    <div class="subsidy-detail reveal">
+      <h3>人材開発支援助成金（リスキリング支援コース）</h3>
+      <div class="rows">
+        <div class="r"><b>中小企業：</b>経費の75%・賃金の60%</div>
+        <div class="r"><b>大企業：</b>経費の60%・賃金の45%</div>
+        <div class="r"><b>主な要件：</b>訓練計画の事前提出／対象は雇用保険被保険者／訓練10時間以上が原則</div>
+        <div class="r"><b>RITの対応：</b>申請サポートにも対応可能（社労士費用は貴社負担）</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CREDIBILITY ============ -->
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Why RIT</span>
+      <h2 class="h2">戦略から実装まで、一気通貫</h2>
+    </div>
+    <p class="cred-lead reveal">戦略・企画・デザイン・開発・グロースまで。多様なバックグラウンドを持つ専門家集団が、研修後の定着まで伴走します。</p>
+    <div class="members reveal">
+      <div class="member"><h4>総合コンサルファーム出身</h4><p>McKinsey／BCG／シグマクシス等の出身者が在籍。戦略策定・BPR・DX推進のノウハウを保有。</p></div>
+      <div class="member"><h4>企画・開発会社出身</h4><p>新規事業開発・プロダクト設計・アジャイル開発の実践経験。ゼロからの立ち上げに強み。</p></div>
+      <div class="member"><h4>総合代理店出身</h4><p>マーケティング戦略・ブランディング・クリエイティブ制作の専門知識。獲得から定着まで。</p></div>
+      <div class="member"><h4>AI・DX専門チーム</h4><p>生成AI活用・n8n実装・プロンプト設計の専任エンジニア／コンサルタントが在籍。</p></div>
+    </div>
+
+    <div class="achv reveal">
+      <div class="ac"><div class="acn">01</div><h4>DX・AI活用展示会で講演</h4><p>「ものづくりと開発現場のためのDX・AI活用展示会」に登壇。生成AI×受託開発の知見を発信。</p></div>
+      <div class="ac"><div class="acn">02</div><h4>運用型広告のAI活用</h4><p>画像生成AIで広告クリエイティブを生成・検証。プロンプトのノウハウを構築し効果を最大化。</p></div>
+      <div class="ac"><div class="acn">03</div><h4>企業向けAI推進支援</h4><p>複数企業のAI推進に参画。戦略立案から実装・定着まで一気通貫で支援。本研修もその実践知見を凝縮。</p></div>
+    </div>
+
+    <div class="ceo reveal">
+      <div class="avatar">RY</div>
+      <div>
+        <div class="role">代表取締役 CEO</div>
+        <h3>安武 遼太</h3>
+        <div class="en">Ryota Yasutake</div>
+        <p>慶應義塾大学卒業後、シグマクシスにてマーケティング戦略・販売チャネル改革・基幹システム開発などに従事。2013年に株式会社RITを設立し代表取締役に就任。大企業コンサルティングのノウハウとベンチャー経営の両面を持ち、ゼロベースの新規事業開発・DX推進に強みを発揮。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA / CONTACT (dark) ============ -->
+<section class="dark" id="contact">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Get started</span>
+      <h2 class="h2">まずは、無料ヒアリングから</h2>
+      <p class="lede">貴社のAI活用フェーズを診断し、最適なプランをご提案します。まずは30分、お話を聞かせてください。</p>
+    </div>
+    <div class="steps reveal">
+      <div class="step"><div class="sn">01</div><h4>お申し込み</h4><p>下記フォームよりお申し込みください。</p></div>
+      <div class="step"><div class="sn">02</div><h4>無料ヒアリング（30分）</h4><p>課題・フェーズ・目標をうかがいます。</p></div>
+      <div class="step"><div class="sn">03</div><h4>プランご提案</h4><p>最適なプランと見積もりをご提示します。</p></div>
+    </div>
+
+    <div class="form-card reveal">
+      <div class="signup-form-wrap" data-form="hearing">
+        <p class="lead">所要1分。お申し込み後、日程調整のご連絡をします。</p>
+        <form class="hearing-form" novalidate data-endpoint="">
+          <div class="form-grid">
+            <div class="field">
+              <label for="company">会社名<span class="req">必須</span></label>
+              <input type="text" id="company" name="company" placeholder="株式会社○○" autocomplete="organization" required>
+              <p class="err-msg" data-err>会社名を入力してください。</p>
+            </div>
+            <div class="field">
+              <label for="name">お名前<span class="req">必須</span></label>
+              <input type="text" id="name" name="name" placeholder="田中 太郎" autocomplete="name" required>
+              <p class="err-msg" data-err>お名前を入力してください。</p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="email">メールアドレス<span class="req">必須</span></label>
+            <input type="email" id="email" name="email" placeholder="you@company.co.jp" autocomplete="email" required>
+            <p class="err-msg" data-err>メールアドレスを確認してください。</p>
+          </div>
+          <div class="field">
+            <label for="message">現在の状況・相談したいこと<span class="opt">(任意)</span></label>
+            <textarea id="message" name="message" placeholder="AI活用の現状や、特に相談したいことがあればご記入ください。"></textarea>
+          </div>
+          <div class="checkbox-field" data-consent>
+            <input type="checkbox" id="agree" name="agree">
+            <label for="agree"><a href="https://www.rit-inc.co.jp/privacy" target="_blank" rel="noopener">プライバシーポリシー</a>に同意します<span style="color:var(--accent);font-weight:700;font-size:.7rem;margin-left:.3rem;">必須</span></label>
+          </div>
+          <button type="submit" class="btn btn-full">無料ヒアリングを申し込む</button>
+          <p class="form-foot-note">しつこい営業連絡は行いません。ヒアリングは無理な勧誘なく実施します。</p>
+        </form>
+      </div>
+      <div class="success" data-success>
+        <div class="check"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <h3>お申し込みありがとうございます</h3>
+        <p>ご登録のメールアドレスに、日程調整のご連絡をします。少々お待ちください。</p>
+      </div>
+    </div>
+
+    <div class="final-share reveal">
+      <!-- TODO: 社内共有用資料（提案資料PDF）のURLに差し替えてください -->
+      <a class="btn-ghost" href="https://example.com/rit-ai-training-deck.pdf" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+        社内共有用の提案資料をダウンロード
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="logo">RIT</div>
+        <p>非エンジニア向けAIエージェント研修は、株式会社RITが提供する、人と組織の変革にフォーカスしたAI活用研修です。</p>
+      </div>
+      <nav class="foot-links" aria-label="フッターリンク">
+        <a href="https://www.rit-inc.co.jp" target="_blank" rel="noopener">会社情報</a>
+        <a href="https://www.rit-inc.co.jp/service" target="_blank" rel="noopener">サービス</a>
+        <a href="https://www.rit-inc.co.jp/contact" target="_blank" rel="noopener">お問い合わせ</a>
+        <a href="https://www.rit-inc.co.jp/privacy" target="_blank" rel="noopener">プライバシーポリシー</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© RIT Inc.</span>
+      <span>AI AGENT TRAINING FOR NON-ENGINEERS</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // header scroll state
+  const header = document.getElementById('header');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.1, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // tabs
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.tab-panel');
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const t = btn.dataset.tab;
+      tabBtns.forEach(b => { const on = b === btn; b.classList.toggle('active', on); b.setAttribute('aria-selected', on); });
+      panels.forEach(p => p.classList.toggle('active', p.dataset.panel === t));
+    });
+  });
+
+  // hearing form
+  const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const form = document.querySelector('.hearing-form');
+  const wrap = document.querySelector('[data-form="hearing"]');
+  const success = document.querySelector('[data-success]');
+  const fields = {
+    company: document.getElementById('company'),
+    name:    document.getElementById('name'),
+    email:   document.getElementById('email'),
+  };
+  const consentBox = document.querySelector('[data-consent]');
+  const agree = document.getElementById('agree');
+
+  Object.values(fields).forEach(el => el.addEventListener('input', () => clearErr(el)));
+  agree.addEventListener('change', () => consentBox.classList.remove('err'));
+  function clearErr(el){ el.classList.remove('err'); const m = el.parentElement.querySelector('[data-err]'); if (m) m.classList.remove('show'); }
+  function setErr(el){ el.classList.add('err'); const m = el.parentElement.querySelector('[data-err]'); if (m) m.classList.add('show'); }
+
+  form.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    let firstInvalid = null;
+    if (!fields.company.value.trim()){ setErr(fields.company); firstInvalid = firstInvalid || fields.company; }
+    if (!fields.name.value.trim()){ setErr(fields.name); firstInvalid = firstInvalid || fields.name; }
+    if (!emailRe.test(fields.email.value.trim())){ setErr(fields.email); firstInvalid = firstInvalid || fields.email; }
+    if (!agree.checked){ consentBox.classList.add('err'); firstInvalid = firstInvalid || agree; }
+    if (firstInvalid){ firstInvalid.focus(); return; }
+    // TODO: ここで HubSpot / MAツール の申し込みフォームに POST する
+    wrap.style.display = 'none';
+    success.classList.add('show');
+    success.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+</script>
+</body>
+</html>
